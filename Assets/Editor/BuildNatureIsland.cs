@@ -258,7 +258,7 @@ public static class BuildNatureIsland
         textObject.transform.localScale = Vector3.one * 0.7f;
 
         TextMeshPro text = textObject.GetComponent<TextMeshPro>();
-        text.text = "<b>LEADERBOARD</b>\nWAKTU: 00:00.00\nTERBAIK: --:--.--";
+        text.text = "<b>LEADERBOARD</b>";
         text.alignment = TextAlignmentOptions.Center;
         text.fontSize = 1.6f;
         text.color = new Color(1f, 0.9f, 0.55f);

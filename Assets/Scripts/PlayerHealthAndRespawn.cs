@@ -165,4 +165,19 @@ void HandleWaterHit()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
+
+    public void LoseLifeFromWrongAnswer()
+    {
+        if (isGameOver) return;
+
+        currentLives--;
+
+        if (audioSource != null && damageSound != null)
+            audioSource.PlayOneShot(damageSound);
+
+        UpdateLivesUI();
+
+        if (currentLives <= 0)
+            TriggerGameOver();
+    }
 }

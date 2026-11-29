@@ -2,14 +2,25 @@ using UnityEngine;
 
 public class SettingsController : MonoBehaviour
 {
+    [Header("Reference")]
+    public MainMenuController mainMenuController;
+    public GameObject pausePanel;
+
     public void CloseSettings()
     {
-        Transform menuButtons = transform.root.Find("MainMenuUI/MenuButtons");
-        if (menuButtons != null)
+        if (mainMenuController != null)
         {
-            menuButtons.gameObject.SetActive(true);
+            mainMenuController.BackToMainMenu();
+            return;
         }
 
-        gameObject.SetActive(false);
+        if (pausePanel != null)
+        {
+            gameObject.SetActive(false);
+            pausePanel.SetActive(true);
+            return;
+        }
+
+        Debug.LogError("Referensi MainMenuController dan PausePanel belum dihubungkan!");
     }
 }

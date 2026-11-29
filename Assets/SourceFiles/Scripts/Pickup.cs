@@ -52,7 +52,7 @@ public class Pickup : MonoBehaviour
 
             if (scoreManager != null)
             {
-                scoreManager.AddScore(scoreValue);
+                scoreManager.AddCoin();
             }
 
             Destroy(gameObject);

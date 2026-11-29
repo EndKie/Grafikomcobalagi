@@ -1,16 +1,33 @@
+
 using TMPro;
 using UnityEngine;
 
 public class SpeedrunTimer : MonoBehaviour
 {
-    private const string BestTimeKey = "BestSpeedrunTime";
+    private const int MaxRecords = 3;
 
-    [SerializeField] private TMP_Text leaderboardText;
-    [SerializeField] private string finishCheckpointName = "Checkpoint_3";
+    [Header("Leaderboard")]
+    [SerializeField] private TMP_Text bestRecordText;
+    [SerializeField] private TMP_Text previousRecord1Text;
+    [SerializeField] private TMP_Text previousRecord2Text;
+    [SerializeField] private string finishCheckpointName = "Final_Center_Island";
+
+    [Header("Score System")]
+    [SerializeField] private ScoreManager scoreManager;
+
+    [Header("Victory Panel")]
+    [SerializeField] private VictoryPanelController victoryPanelController;
 
     private float elapsedTime;
     private bool finished;
     private bool stopped;
+
+    public string GetElapsedTimeText()
+    {
+        return FormatTime(elapsedTime);
+    }
+
+    public float ElapsedTime => elapsedTime;
 
     private void Start()
     {
@@ -18,6 +35,13 @@ public class SpeedrunTimer : MonoBehaviour
         Debug.Assert(FormatTime(65.43f) == "01:05.43");
         Debug.Assert(FormatTime(59.999f) == "01:00.00");
 #endif
+
+        if (scoreManager == null)
+            scoreManager = FindObjectOfType<ScoreManager>();
+
+        if (scoreManager != null)
+            scoreManager.StartRun();
+
         UpdateBoard();
     }
 
@@ -27,14 +51,30 @@ public class SpeedrunTimer : MonoBehaviour
             return;
 
         elapsedTime += Time.deltaTime;
-        UpdateBoard();
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (!finished && !stopped &&
-            other.CompareTag("Checkpoint") &&
-            other.name == finishCheckpointName)
+        if (finished || stopped)
+            return;
+
+        if (!other.CompareTag("Checkpoint"))
+            return;
+
+        if (scoreManager != null)
+            scoreManager.RegisterCheckpoint();
+
+        if (other.name == finishCheckpointName)
+            Finish();
+    }
+
+    private void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        if (finished || stopped)
+            return;
+
+        if (hit.gameObject.name == finishCheckpointName ||
+            hit.transform.root.name == finishCheckpointName)
         {
             Finish();
         }
@@ -44,14 +84,22 @@ public class SpeedrunTimer : MonoBehaviour
     {
         finished = true;
 
-        if (!PlayerPrefs.HasKey(BestTimeKey) ||
-            elapsedTime < PlayerPrefs.GetFloat(BestTimeKey))
+        if (scoreManager != null)
+            scoreManager.StopRun();
+
+        SaveRecord();
+
+        if (!PlayerPrefs.HasKey("BestSpeedrunTime") ||
+            elapsedTime < PlayerPrefs.GetFloat("BestSpeedrunTime"))
         {
-            PlayerPrefs.SetFloat(BestTimeKey, elapsedTime);
-            PlayerPrefs.Save();
+            PlayerPrefs.SetFloat("BestSpeedrunTime", elapsedTime);
         }
 
+        PlayerPrefs.Save();
         UpdateBoard();
+
+        if (victoryPanelController != null)
+            victoryPanelController.ShowVictory();
     }
 
     public void StopTimer()
@@ -60,28 +108,92 @@ public class SpeedrunTimer : MonoBehaviour
             return;
 
         stopped = true;
+
+        if (scoreManager != null)
+            scoreManager.StopRun();
+
         UpdateBoard();
+    }
+
+    private void SaveRecord()
+    {
+        int finalScore = scoreManager != null ? scoreManager.Score : 0;
+
+        for (int i = 0; i < MaxRecords; i++)
+        {
+            string timeKey = "Leaderboard_Time_" + i;
+            string scoreKey = "Leaderboard_Score_" + i;
+
+            bool slotEmpty = !PlayerPrefs.HasKey(timeKey);
+
+            if (slotEmpty || elapsedTime < PlayerPrefs.GetFloat(timeKey))
+            {
+                for (int j = MaxRecords - 1; j > i; j--)
+                {
+                    string oldTimeKey = "Leaderboard_Time_" + (j - 1);
+                    string oldScoreKey = "Leaderboard_Score_" + (j - 1);
+                    string newTimeKey = "Leaderboard_Time_" + j;
+                    string newScoreKey = "Leaderboard_Score_" + j;
+
+                    if (PlayerPrefs.HasKey(oldTimeKey))
+                    {
+                        PlayerPrefs.SetFloat(
+                            newTimeKey,
+                            PlayerPrefs.GetFloat(oldTimeKey)
+                        );
+
+                        PlayerPrefs.SetInt(
+                            newScoreKey,
+                            PlayerPrefs.GetInt(oldScoreKey, 0)
+                        );
+                    }
+                    else
+                    {
+                        PlayerPrefs.DeleteKey(newTimeKey);
+                        PlayerPrefs.DeleteKey(newScoreKey);
+                    }
+                }
+
+                PlayerPrefs.SetFloat(timeKey, elapsedTime);
+                PlayerPrefs.SetInt(scoreKey, finalScore);
+                PlayerPrefs.Save();
+                return;
+            }
+        }
     }
 
     private void UpdateBoard()
     {
-        if (leaderboardText == null)
+        UpdateRecordText(bestRecordText, 0, true);
+        UpdateRecordText(previousRecord1Text, 1, false);
+        UpdateRecordText(previousRecord2Text, 2, false);
+    }
+
+    private void UpdateRecordText(TMP_Text target, int index, bool isBest)
+    {
+        if (target == null)
             return;
 
-        string best = PlayerPrefs.HasKey(BestTimeKey)
-            ? FormatTime(PlayerPrefs.GetFloat(BestTimeKey))
-            : "--:--.--";
+        string timeKey = "Leaderboard_Time_" + index;
+        string scoreKey = "Leaderboard_Score_" + index;
 
-        string status = finished
-            ? "FINISH: "
-            : stopped
-                ? "GAME OVER: "
-                : "WAKTU: ";
+        bool hasRecord = PlayerPrefs.HasKey(timeKey);
 
-        leaderboardText.text =
-            "<b>LEADERBOARD</b>\n" +
-            status + FormatTime(elapsedTime) + "\n" +
-            "TERBAIK: " + best;
+        target.gameObject.SetActive(isBest || hasRecord);
+
+        if (!hasRecord)
+        {
+            target.text =
+                "<b>LEADERBOARD</b>\n\nBEST RECORD\nWAKTU: --:--.--\nSCORE: ----";
+            return;
+        }
+
+        string time = FormatTime(PlayerPrefs.GetFloat(timeKey));
+        int score = PlayerPrefs.GetInt(scoreKey, 0);
+
+        target.text = isBest
+            ? $"<b>LEADERBOARD</b>\n\nBEST RECORD\nWAKTU: {time}\nSCORE: {score}"
+            : $"#{index + 1}  {time}\n     SCORE: {score}";
     }
 
     internal static string FormatTime(float seconds)

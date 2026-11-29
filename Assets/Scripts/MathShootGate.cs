@@ -22,8 +22,14 @@ public class MathShootGate : MonoBehaviour
     private Vector3 closedPosition;
     private Vector3 openPosition;
 
+    private ScoreManager scoreManager;
+    private PlayerHealthAndRespawn playerHealth;
+
     void Start()
     {
+        scoreManager = FindFirstObjectByType<ScoreManager>();
+        playerHealth = FindFirstObjectByType<PlayerHealthAndRespawn>();
+
         if (gateBarrier != null)
         {
             closedPosition = gateBarrier.position;
@@ -120,6 +126,9 @@ public class MathShootGate : MonoBehaviour
             isSolved = true;
             shotTarget.SetFeedbackColor(Color.green);
 
+            if (scoreManager != null)
+                scoreManager.AddCorrectAnswer();
+
             for (int i = 0; i < answerTargets.Length; i++)
             {
                 if (answerTargets[i] != null)
@@ -134,6 +143,12 @@ public class MathShootGate : MonoBehaviour
         else
         {
             shotTarget.SetFeedbackColor(Color.red);
+
+            if (scoreManager != null)
+                scoreManager.AddWrongAnswer();
+
+            if (playerHealth != null)
+                playerHealth.LoseLifeFromWrongAnswer();
         }
     }
 
