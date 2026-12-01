@@ -177,7 +177,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4422386835124225496, guid: 687dbafc2b84b2846b9a4a7a7dae2a7e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e1f120a5df9b62245b0ad514d8715562, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2036,7 +2036,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32205fcda7dc4fa2e935fea7eca05a27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MathQuestionStage
-  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
   stageNumber: 2
   board: {fileID: 1384333426}
   answerPlatforms:
@@ -2044,6 +2043,7 @@ MonoBehaviour:
   - {fileID: 1518050945}
   - {fileID: 967441067}
   correctBridge: {fileID: 904557794}
+  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
 --- !u!1 &94205006
 GameObject:
   m_ObjectHideFlags: 0
@@ -2901,7 +2901,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1062711165444027069, guid: d5e2ff78e26f51c4998461d6d856c875, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 75.3
+      value: 76.32
       objectReference: {fileID: 0}
     - target: {fileID: 1062711165444027069, guid: d5e2ff78e26f51c4998461d6d856c875, type: 3}
       propertyPath: m_LocalPosition.z
@@ -11657,7 +11657,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32205fcda7dc4fa2e935fea7eca05a27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MathQuestionStage
-  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
   stageNumber: 4
   board: {fileID: 1384333426}
   answerPlatforms:
@@ -11665,6 +11664,7 @@ MonoBehaviour:
   - {fileID: 2013732167}
   - {fileID: 2083795561}
   correctBridge: {fileID: 658098097}
+  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
 --- !u!1001 &523007354
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13416,7 +13416,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1062711165444027069, guid: d5e2ff78e26f51c4998461d6d856c875, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 61.63
+      value: 64.06
       objectReference: {fileID: 0}
     - target: {fileID: 1062711165444027069, guid: d5e2ff78e26f51c4998461d6d856c875, type: 3}
       propertyPath: m_LocalPosition.z
@@ -16739,7 +16739,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1062711165444027069, guid: d5e2ff78e26f51c4998461d6d856c875, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 68.15
+      value: 70.67
       objectReference: {fileID: 0}
     - target: {fileID: 1062711165444027069, guid: d5e2ff78e26f51c4998461d6d856c875, type: 3}
       propertyPath: m_LocalPosition.z
@@ -17842,7 +17842,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1062711165444027069, guid: d5e2ff78e26f51c4998461d6d856c875, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 64.58
+      value: 66.9
       objectReference: {fileID: 0}
     - target: {fileID: 1062711165444027069, guid: d5e2ff78e26f51c4998461d6d856c875, type: 3}
       propertyPath: m_LocalPosition.z
@@ -22303,7 +22303,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32205fcda7dc4fa2e935fea7eca05a27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MathQuestionStage
-  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
   stageNumber: 9
   board: {fileID: 1384333426}
   answerPlatforms:
@@ -22311,6 +22310,7 @@ MonoBehaviour:
   - {fileID: 1968388467}
   - {fileID: 564668946}
   correctBridge: {fileID: 1194273685}
+  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
 --- !u!1 &938853802
 GameObject:
   m_ObjectHideFlags: 0
@@ -24632,7 +24632,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32205fcda7dc4fa2e935fea7eca05a27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MathQuestionStage
-  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
   stageNumber: 5
   board: {fileID: 1384333426}
   answerPlatforms:
@@ -24640,6 +24639,7 @@ MonoBehaviour:
   - {fileID: 56123175}
   - {fileID: 671393577}
   correctBridge: {fileID: 523851057}
+  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
 --- !u!1001 &1030159661
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25372,7 +25372,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1062711165444027069, guid: d5e2ff78e26f51c4998461d6d856c875, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 66.6
+      value: 69.01
       objectReference: {fileID: 0}
     - target: {fileID: 1062711165444027069, guid: d5e2ff78e26f51c4998461d6d856c875, type: 3}
       propertyPath: m_LocalPosition.z
@@ -29160,7 +29160,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1062711165444027069, guid: d5e2ff78e26f51c4998461d6d856c875, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 70.16
+      value: 72.93
       objectReference: {fileID: 0}
     - target: {fileID: 1062711165444027069, guid: d5e2ff78e26f51c4998461d6d856c875, type: 3}
       propertyPath: m_LocalPosition.z
@@ -30653,7 +30653,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1062711165444027069, guid: d5e2ff78e26f51c4998461d6d856c875, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 59.65
+      value: 61.52
       objectReference: {fileID: 0}
     - target: {fileID: 1062711165444027069, guid: d5e2ff78e26f51c4998461d6d856c875, type: 3}
       propertyPath: m_LocalPosition.z
@@ -31998,6 +31998,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1326487182}
   m_CullTransparentMesh: 1
+--- !u!1 &1328038004 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 787057100562914357, guid: 371711cf542f6d84bafd6596c502935b, type: 3}
+  m_PrefabInstance: {fileID: 417897437}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1329555535
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -32906,7 +32911,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32205fcda7dc4fa2e935fea7eca05a27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MathQuestionStage
-  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
   stageNumber: 6
   board: {fileID: 1384333426}
   answerPlatforms:
@@ -32914,6 +32918,7 @@ MonoBehaviour:
   - {fileID: 383591941}
   - {fileID: 1912368841}
   correctBridge: {fileID: 1195628516}
+  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
 --- !u!1 &1372258869
 GameObject:
   m_ObjectHideFlags: 0
@@ -33188,7 +33193,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4422386835124225496, guid: 687dbafc2b84b2846b9a4a7a7dae2a7e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e1f120a5df9b62245b0ad514d8715562, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -35141,7 +35146,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32205fcda7dc4fa2e935fea7eca05a27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MathQuestionStage
-  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
   stageNumber: 10
   board: {fileID: 1384333426}
   answerPlatforms:
@@ -35149,6 +35153,7 @@ MonoBehaviour:
   - {fileID: 2073989057}
   - {fileID: 1077580186}
   correctBridge: {fileID: 1356605275}
+  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
 --- !u!1 &1462171842
 GameObject:
   m_ObjectHideFlags: 0
@@ -37381,7 +37386,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32205fcda7dc4fa2e935fea7eca05a27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MathQuestionStage
-  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
   stageNumber: 7
   board: {fileID: 1384333426}
   answerPlatforms:
@@ -37389,6 +37393,7 @@ MonoBehaviour:
   - {fileID: 912215213}
   - {fileID: 878455639}
   correctBridge: {fileID: 746562007}
+  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
 --- !u!1001 &1553700573
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -38901,7 +38906,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32205fcda7dc4fa2e935fea7eca05a27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MathQuestionStage
-  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
   stageNumber: 3
   board: {fileID: 1384333426}
   answerPlatforms:
@@ -38909,6 +38913,7 @@ MonoBehaviour:
   - {fileID: 1823638315}
   - {fileID: 622111241}
   correctBridge: {fileID: 2138510215}
+  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
 --- !u!1 &1620261131
 GameObject:
   m_ObjectHideFlags: 0
@@ -42185,7 +42190,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1062711165444027069, guid: d5e2ff78e26f51c4998461d6d856c875, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 72.450005
+      value: 74.83
       objectReference: {fileID: 0}
     - target: {fileID: 1062711165444027069, guid: d5e2ff78e26f51c4998461d6d856c875, type: 3}
       propertyPath: m_LocalPosition.z
@@ -58188,7 +58193,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32205fcda7dc4fa2e935fea7eca05a27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MathQuestionStage
-  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
   stageNumber: 8
   board: {fileID: 1384333426}
   answerPlatforms:
@@ -58196,6 +58200,7 @@ MonoBehaviour:
   - {fileID: 48043333}
   - {fileID: 1726581652}
   correctBridge: {fileID: 749292383}
+  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
 --- !u!1 &1988093719
 GameObject:
   m_ObjectHideFlags: 0
@@ -61911,7 +61916,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32205fcda7dc4fa2e935fea7eca05a27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MathQuestionStage
-  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
   stageNumber: 1
   board: {fileID: 1384333426}
   answerPlatforms:
@@ -61919,6 +61923,7 @@ MonoBehaviour:
   - {fileID: 761527106}
   - {fileID: 2131235716}
   correctBridge: {fileID: 280655128}
+  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
 --- !u!65 &308578453493862888
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -62210,6 +62215,7 @@ GameObject:
   - component: {fileID: 3566679635077179666}
   - component: {fileID: 3566679635077179667}
   - component: {fileID: 3566679635077179668}
+  - component: {fileID: 3566679635077179669}
   m_Layer: 2
   m_Name: PlayerCapsule
   m_TagString: Player
@@ -62776,6 +62782,22 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &3566679635077179669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 995641966592259436}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 417a1f702d1fc1544b115c4858763df2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponToggle
+  weaponModel: {fileID: 1328038004}
+  shooterScript: {fileID: 3566679635077179666}
+  crosshairUI: {fileID: 903555837}
+  startEquipped: 1
 --- !u!1 &3720867299536110017
 GameObject:
   m_ObjectHideFlags: 0
