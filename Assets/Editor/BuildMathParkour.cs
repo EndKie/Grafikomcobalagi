@@ -199,8 +199,12 @@ public static class BuildMathParkour
     {
         Terrain from = root.Find("Math_Finish_Island")?.GetComponent<Terrain>();
         Terrain to = root.Find("Math_High_Island")?.GetComponent<Terrain>();
-        Material aqua = LoadMaterial("Material_Simple_AquaMarine");
-        if (from == null || to == null || aqua == null)
+        Material[] colors = {
+            LoadMaterial("Material_Simple_Pink"), LoadMaterial("Material_Simple_Orange"),
+            LoadMaterial("Material_Simple_Yellow"), LoadMaterial("Material_Simple_AquaMarine"),
+            LoadMaterial("Material_Simple_BlueLight"), LoadMaterial("Material_Simple_Purple")
+        };
+        if (from == null || to == null || System.Array.Exists(colors, material => material == null))
             return;
 
         TerrainData fromData = from.terrainData;
@@ -235,7 +239,7 @@ public static class BuildMathParkour
             if (i == 0 || i == steps)
                 width = 3.3f;
             CreateAssetBox($"Island_Jump_{i + 1:00}", route, top - Vector3.up * 0.3f,
-                new Vector3(width, 0.6f, width), aqua);
+                new Vector3(width, 0.6f, width), colors[i % colors.Length]);
         }
 
         if (previousRoute != null)
