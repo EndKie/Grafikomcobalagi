@@ -13,7 +13,6 @@ public class WaterLevelUI : MonoBehaviour
 
     [Header("Water Level Range")]
     public float minimumHeight = -1.5f;
-    public float maximumHeight = 10f;
 
     void Update()
     {
@@ -24,7 +23,7 @@ public class WaterLevelUI : MonoBehaviour
 
         float level = Mathf.InverseLerp(
             minimumHeight,
-            maximumHeight,
+            RisingWater.MaximumCenterHeight,
             currentHeight
         );
 

@@ -84,7 +84,6 @@ public static class BuildNatureIsland
 
             SerializedObject serializedTimer = new SerializedObject(timer);
             serializedTimer.FindProperty("leaderboardText").objectReferenceValue = boardText;
-            serializedTimer.FindProperty("finishCheckpointName").stringValue = "Checkpoint_3";
             serializedTimer.ApplyModifiedPropertiesWithoutUndo();
         }
 

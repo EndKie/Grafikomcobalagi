@@ -393,12 +393,14 @@ public static class BuildMathParkour
         BuildIslandJumpRoute(root);
         CreateChainMathCourse(root);
 
-        SpeedrunTimer timer = Object.FindFirstObjectByType<SpeedrunTimer>();
-        if (timer != null)
+        Transform finalIsland = root.Find("Final_Center_Island");
+        if (finalIsland != null && finalIsland.Find(SpeedrunTimer.FinishCheckpointName) == null)
         {
-            SerializedObject serializedTimer = new(timer);
-            serializedTimer.FindProperty("finishCheckpointName").stringValue = "Math_Finish";
-            serializedTimer.ApplyModifiedPropertiesWithoutUndo();
+            Terrain terrain = finalIsland.GetComponent<Terrain>();
+            Vector3 size = terrain.terrainData.size;
+            Vector3 center = finalIsland.position + new Vector3(size.x * 0.5f,
+                terrain.terrainData.GetInterpolatedHeight(0.5f, 0.5f) + 1f, size.z * 0.5f);
+            AddCheckpoint(finalIsland, SpeedrunTimer.FinishCheckpointName, center, new Vector3(24f, 4f, 24f));
         }
     }
 
@@ -441,15 +443,50 @@ public static class BuildMathParkour
             });
     }
 
+    [MenuItem("Tools/Grafikom/Apply Math Gate Textures")]
+    private static void ApplyChainMathTextures()
+    {
+        var scene = SceneManager.GetActiveScene();
+        if (EditorApplication.isPlayingOrWillChangePlaymode || scene.path != ScenePath)
+            return;
+
+        var course = GameObject.Find(RootName)?.transform.Find("Chain_Math_Course");
+        Material grass = LoadMaterial("Material_ChainMath_Grass");
+        Material wood = LoadMaterial("Material_ChainMath_Wood");
+        Material stone = LoadMaterial("Material_ChainMath_Stone");
+        if (course == null || grass == null || wood == null || stone == null)
+        {
+            Debug.LogError("Math Gate course or texture materials missing.");
+            return;
+        }
+
+        foreach (var part in course.GetComponentsInChildren<Transform>(true))
+        {
+            Material material = part.name == "Chain_Continuous_Ramp" ? grass :
+                part.name == "Chain_Door_Frame" ? wood :
+                part.name.StartsWith("Chain_Stage_Barrier_", System.StringComparison.Ordinal) ? stone : null;
+            if (material == null)
+                continue;
+            foreach (var renderer in part.GetComponentsInChildren<MeshRenderer>(true))
+            {
+                Undo.RecordObject(renderer, "Apply Math Gate Texture");
+                renderer.sharedMaterial = material;
+                PrefabUtility.RecordPrefabInstancePropertyModifications(renderer);
+            }
+        }
+        EditorSceneManager.MarkSceneDirty(scene);
+    }
+
     private static void CreateChainMathCourse(Transform root)
     {
         if (root.Find("Chain_Math_Course") != null)
             return;
 
-        Material purple = LoadMaterial("Material_Simple_Purple");
+        Material wood = LoadMaterial("Material_ChainMath_Wood");
+        Material stone = LoadMaterial("Material_ChainMath_Stone");
+        Material grass = LoadMaterial("Material_ChainMath_Grass");
         Material blue = LoadMaterial("Material_Simple_BlueDark");
-        Material aqua = LoadMaterial("Material_Simple_AquaMarine");
-        if (purple == null || blue == null || aqua == null)
+        if (wood == null || stone == null || grass == null || blue == null)
             return;
 
         Terrain island = root.Find("Math_Upper_Arc_Island").GetComponent<Terrain>();
@@ -477,7 +514,7 @@ public static class BuildMathParkour
         const float doorSpacing = 10f;
         const float rampWidth = 3 * doorSpacing;
         GameObject ramp = CreateAssetBox("Chain_Continuous_Ramp", courseRoot,
-            midpoint - slope * Vector3.up * 0.35f, new Vector3(rampWidth, 0.7f, run.magnitude), aqua);
+            midpoint - slope * Vector3.up * 0.35f, new Vector3(rampWidth, 0.7f, run.magnitude), grass);
         ramp.transform.rotation = slope;
 
         Transform resetPoint = new GameObject("Chain_Reset_Point").transform;
@@ -496,7 +533,7 @@ public static class BuildMathParkour
             stageRoot.SetParent(courseRoot);
             Vector3 barrierBase = Vector3.Lerp(start, finish, t + 0.027f);
             stageBarriers[stage] = CreateAssetBox($"Chain_Stage_Barrier_{stage + 1:00}", stageRoot,
-                barrierBase + Vector3.up * 3.9f, new Vector3(rampWidth + 0.1f, 8f, 0.45f), blue);
+                barrierBase + Vector3.up * 3.9f, new Vector3(rampWidth + 0.1f, 8f, 0.45f), stone);
             stageBarriers[stage].transform.rotation = facing;
 
             for (int slot = 0; slot < 3; slot++)
@@ -513,7 +550,7 @@ public static class BuildMathParkour
                 trigger.isTrigger = true;
                 trigger.size = new Vector3(doorSpacing, 4.2f, 1f);
 
-                CreateChainDoorFrame(stageRoot, doorCenter, facing, lateral, purple);
+                CreateChainDoorFrame(stageRoot, doorCenter, facing, lateral, wood);
                 TextMeshPro answerLabel = AddText("?", doorObject.transform,
                     new Vector3(0f, 0f, -0.4f), 5f, Color.white,
                     new Vector2(6f, 2.5f), Quaternion.identity, true);
@@ -751,6 +788,84 @@ public static class BuildMathParkour
                 terrain, parent, treeSpots[i], 0.75f, 71f * i + 15f, $"Tree_{i + 1:00}");
     }
 
+    [MenuItem("Tools/Grafikom/Apply Island Decorations")]
+    private static void ApplyIslandDecorations()
+    {
+        var scene = SceneManager.GetActiveScene();
+        if (EditorApplication.isPlayingOrWillChangePlaymode || scene.path != ScenePath)
+        {
+            Debug.LogError("Open GetStarted_Scene in Edit Mode first.");
+            return;
+        }
+
+        var course = GameObject.Find(RootName)?.transform;
+        Terrain spawn = GameObject.Find("Nature_Island")?.GetComponent<Terrain>();
+        var islands = new[] { spawn,
+            course?.Find("Math_Entry_Island")?.GetComponent<Terrain>(),
+            course?.Find("Math_Finish_Island")?.GetComponent<Terrain>(),
+            course?.Find("Math_High_Island")?.GetComponent<Terrain>(),
+            course?.Find("Math_Upper_Arc_Island")?.GetComponent<Terrain>(),
+            course?.Find("Math_Intermediate_Island")?.GetComponent<Terrain>(),
+            course?.Find("Final_Center_Island")?.GetComponent<Terrain>() };
+        var prefabs = new[] {
+            LoadPrefab("Assets/Nature/SplineSample/Prefabs/TreeMedium.prefab"),
+            LoadPrefab("Assets/Nature/SplineSample/Prefabs/Grass01.prefab"),
+            LoadPrefab("Assets/Nature/TerrainSample/Rocks/Rock_A_01.fbx") };
+        if (System.Array.Exists(islands, island => island == null || island.terrainData == null) ||
+            System.Array.Exists(prefabs, prefab => prefab == null))
+        {
+            Debug.LogError("Island terrain or decoration prefab missing; nothing changed.");
+            return;
+        }
+
+        int added = 0;
+        foreach (Terrain island in islands)
+        {
+            Transform parent = island == spawn
+                ? GameObject.Find("Nature_Decoration")?.transform ?? island.transform : island.transform;
+            bool alreadyDecorated = false;
+            foreach (Transform child in parent)
+                alreadyDecorated |= child.name.StartsWith("Island_Decor_", System.StringComparison.Ordinal);
+            if (alreadyDecorated)
+                continue;
+
+            Vector3 size = island.terrainData.size;
+            var visual = island.transform.Find("Low_Poly_Island_Visual")?.GetComponentInChildren<MeshRenderer>();
+            for (int i = 0; i < 8; i++)
+            {
+                float x = (i % 2 == 0 ? 0.22f : 0.78f) * size.x;
+                float z = (0.23f + i / 2 * 0.17f) * size.z;
+                for (int j = 0; j < 3; j++)
+                {
+                    if (j != 1 && i % 2 != j / 2)
+                        continue;
+
+                    Vector3 point = island.transform.position + new Vector3(x, 0, z + (j - 1) * 0.9f);
+                    point.y = (visual != null ? visual.bounds.max.y : TerrainSurfaceY(island, island.terrainData, point)) - 0.13f;
+                    var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefabs[j], parent);
+                    Undo.RegisterCreatedObjectUndo(instance, "Add Island Decoration");
+                    instance.name = $"Island_Decor_{prefabs[j].name}_{i:00}";
+                    instance.transform.SetPositionAndRotation(point, Quaternion.Euler(0f, i * 67f + j * 31f, 0f));
+                    instance.transform.localScale *= 0.65f + (i % 3) * 0.15f;
+                    foreach (var collider in instance.GetComponentsInChildren<Collider>(true))
+                    {
+                        collider.enabled = false;
+                        PrefabUtility.RecordPrefabInstancePropertyModifications(collider);
+                    }
+                    PrefabUtility.RecordPrefabInstancePropertyModifications(instance);
+                    PrefabUtility.RecordPrefabInstancePropertyModifications(instance.transform);
+                    added++;
+                }
+            }
+        }
+
+        if (added > 0)
+            EditorSceneManager.MarkSceneDirty(scene);
+        Selection.activeGameObject = islands[5].gameObject;
+        SceneView.lastActiveSceneView?.FrameSelected();
+        Debug.Log($"Island decorations checked on {islands.Length} islands; {added} new decorations added.");
+    }
+
     private static void PlaceMiniDecoration(GameObject prefab, Terrain terrain, Transform parent,
         Vector2 spot, float scale, float yaw, string name)
     {
@@ -775,8 +890,8 @@ public static class BuildMathParkour
             return;
         }
 
-        water.transform.position = new Vector3(25f, -1.5f, 72f);
-        water.transform.localScale = new Vector3(200f, 1f, 240f);
+        water.transform.position = new Vector3(-45f, -1.5f, 65f);
+        water.transform.localScale = new Vector3(500f, 1f, 500f);
     }
 
     private static GameObject CreateKitPlatform(string name, Transform parent, Vector3 position, Vector3 size)

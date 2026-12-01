@@ -5,12 +5,12 @@ using UnityEngine;
 public class SpeedrunTimer : MonoBehaviour
 {
     private const int MaxRecords = 3;
+    public const string FinishCheckpointName = "Final_Victory_Checkpoint";
 
     [Header("Leaderboard")]
     [SerializeField] private TMP_Text bestRecordText;
     [SerializeField] private TMP_Text previousRecord1Text;
     [SerializeField] private TMP_Text previousRecord2Text;
-    [SerializeField] private string finishCheckpointName = "Final_Center_Island";
 
     [Header("Score System")]
     [SerializeField] private ScoreManager scoreManager;
@@ -64,20 +64,8 @@ public class SpeedrunTimer : MonoBehaviour
         if (scoreManager != null)
             scoreManager.RegisterCheckpoint();
 
-        if (other.name == finishCheckpointName)
+        if (other.name == FinishCheckpointName)
             Finish();
-    }
-
-    private void OnControllerColliderHit(ControllerColliderHit hit)
-    {
-        if (finished || stopped)
-            return;
-
-        if (hit.gameObject.name == finishCheckpointName ||
-            hit.transform.root.name == finishCheckpointName)
-        {
-            Finish();
-        }
     }
 
     private void Finish()

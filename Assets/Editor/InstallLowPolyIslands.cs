@@ -11,7 +11,7 @@ public static class InstallLowPolyIslands
     private const string ModelPath = "Assets/ThirdParty/LowPolyFloatingIsland/Island.fbx";
     private static readonly string[] Names = {
         "Math_Entry_Island", "Math_Finish_Island", "Math_High_Island",
-        "Math_Upper_Arc_Island", "Final_Center_Island"
+        "Math_Upper_Arc_Island", "Math_Intermediate_Island", "Final_Center_Island"
     };
 
     [MenuItem("Tools/Grafikom/Apply Low Poly Islands")]
@@ -29,12 +29,12 @@ public static class InstallLowPolyIslands
         var meshes = model == null ? Array.Empty<MeshRenderer>() : model.GetComponentsInChildren<MeshRenderer>();
         var all = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Terrain>(true)).ToArray();
         var islands = Names.Select(name => all.Where(terrain => terrain.name == name).ToArray()).ToArray();
-        if (meshes.Length != 1 || model.GetComponentInChildren<Collider>(true) != null ||
+        if (meshes.Length != 1 || model.GetComponentInChildren<MeshCollider>(true) == null ||
             islands.Any(matches => matches.Length != 1 || matches[0].terrainData == null ||
                 !matches[0].TryGetComponent<TerrainCollider>(out var collider) ||
-                !collider.enabled || collider.terrainData != matches[0].terrainData))
+                collider.terrainData != matches[0].terrainData))
         {
-            Debug.LogError("Expected a single island mesh without colliders and five valid target terrains.");
+            Debug.LogError("Expected an island mesh with collision and valid target terrains.");
             return;
         }
 
@@ -73,6 +73,9 @@ public static class InstallLowPolyIslands
             Undo.RecordObject(terrain, "Hide Terrain Visual");
             terrain.drawHeightmap = false;
             terrain.drawTreesAndFoliage = false;
+            var terrainCollider = terrain.GetComponent<TerrainCollider>();
+            Undo.RecordObject(terrainCollider, "Use Island Mesh Collision");
+            terrainCollider.enabled = false;
         }
         Undo.CollapseUndoOperations(group);
         EditorSceneManager.MarkSceneDirty(scene);
