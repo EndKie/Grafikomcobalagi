@@ -7,6 +7,9 @@ public class MathQuestionStage : MonoBehaviour
     [SerializeField] private MathCourseBoard board;
     [SerializeField] private MathAnswerPlatform[] answerPlatforms;
     [SerializeField] private GameObject correctBridge;
+    [SerializeField] private AudioClip correctSound;
+
+    public AudioClip CorrectSound => correctSound;
 
     private string question;
     private bool solved;

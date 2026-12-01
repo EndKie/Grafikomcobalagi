@@ -2032,6 +2032,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32205fcda7dc4fa2e935fea7eca05a27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MathQuestionStage
+  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
   stageNumber: 2
   board: {fileID: 1384333426}
   answerPlatforms:
@@ -11652,6 +11653,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32205fcda7dc4fa2e935fea7eca05a27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MathQuestionStage
+  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
   stageNumber: 4
   board: {fileID: 1384333426}
   answerPlatforms:
@@ -22297,6 +22299,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32205fcda7dc4fa2e935fea7eca05a27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MathQuestionStage
+  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
   stageNumber: 9
   board: {fileID: 1384333426}
   answerPlatforms:
@@ -24497,6 +24500,7 @@ MonoBehaviour:
   - {fileID: 1635856864}
   - {fileID: 1509495654}
   resetPoint: {fileID: 2018583909}
+  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
 --- !u!1 &1024788845
 GameObject:
   m_ObjectHideFlags: 0
@@ -24624,6 +24628,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32205fcda7dc4fa2e935fea7eca05a27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MathQuestionStage
+  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
   stageNumber: 5
   board: {fileID: 1384333426}
   answerPlatforms:
@@ -32897,6 +32902,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32205fcda7dc4fa2e935fea7eca05a27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MathQuestionStage
+  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
   stageNumber: 6
   board: {fileID: 1384333426}
   answerPlatforms:
@@ -35127,6 +35133,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32205fcda7dc4fa2e935fea7eca05a27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MathQuestionStage
+  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
   stageNumber: 10
   board: {fileID: 1384333426}
   answerPlatforms:
@@ -37366,6 +37373,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32205fcda7dc4fa2e935fea7eca05a27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MathQuestionStage
+  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
   stageNumber: 7
   board: {fileID: 1384333426}
   answerPlatforms:
@@ -38885,6 +38893,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32205fcda7dc4fa2e935fea7eca05a27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MathQuestionStage
+  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
   stageNumber: 3
   board: {fileID: 1384333426}
   answerPlatforms:
@@ -58171,6 +58180,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32205fcda7dc4fa2e935fea7eca05a27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MathQuestionStage
+  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
   stageNumber: 8
   board: {fileID: 1384333426}
   answerPlatforms:
@@ -61893,6 +61903,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32205fcda7dc4fa2e935fea7eca05a27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MathQuestionStage
+  correctSound: {fileID: 8300000, guid: 4a43edb6526bd476eb7d64e97bb96f1b, type: 3}
   stageNumber: 1
   board: {fileID: 1384333426}
   answerPlatforms:

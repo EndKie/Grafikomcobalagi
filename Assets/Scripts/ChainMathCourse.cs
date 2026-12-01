@@ -10,6 +10,7 @@ public class ChainMathCourse : MonoBehaviour
     [SerializeField] private ChainMathDoor[] doorSlots;
     [SerializeField] private GameObject[] stageBarriers;
     [SerializeField] private Transform resetPoint;
+    [SerializeField] private AudioClip correctSound;
 
     private readonly ChainMathDoor[,] doors = new ChainMathDoor[StageCount, 3];
     private readonly int[] correctAnswers = new int[StageCount];
@@ -38,6 +39,9 @@ public class ChainMathCourse : MonoBehaviour
     {
         if (door == null || player == null || door.StageIndex != currentStage)
             return;
+
+        if (player.TryGetComponent<PlayerHealthAndRespawn>(out var health))
+            health.PlayAnswerSound(door.IsCorrect, correctSound);
 
         if (!door.IsCorrect)
         {

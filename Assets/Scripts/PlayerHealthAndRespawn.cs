@@ -166,6 +166,13 @@ void HandleWaterHit()
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
+    public void PlayAnswerSound(bool correct, AudioClip correctSound)
+    {
+        AudioClip clip = correct ? correctSound : damageSound;
+        if (audioSource != null && clip != null)
+            audioSource.PlayOneShot(clip);
+    }
+
     public void LoseLifeFromWrongAnswer()
     {
         if (isGameOver) return;

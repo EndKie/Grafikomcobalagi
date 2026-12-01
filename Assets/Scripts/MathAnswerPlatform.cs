@@ -24,10 +24,14 @@ public class MathAnswerPlatform : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (activated || (!other.CompareTag("Player") && other.GetComponentInParent<CharacterController>() == null))
+        if (stage == null || activated || (!other.CompareTag("Player") && other.GetComponentInParent<CharacterController>() == null))
             return;
 
         activated = true;
+        var health = other.GetComponentInParent<PlayerHealthAndRespawn>();
+        if (health != null)
+            health.PlayAnswerSound(isCorrect, stage.CorrectSound);
+
         if (isCorrect)
         {
             visualRenderer.sharedMaterial = correctMaterial;

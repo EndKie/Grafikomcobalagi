@@ -17,6 +17,7 @@ public static class BuildMathParkour
     private const string FinalCenterIslandTerrainPath = "Assets/Nature/Generated/FinalCenterIslandTerrain.asset";
     private static readonly Vector3 GateOrigin = new(44f, 14f, 8f);
     private const int BuildVersion = 22;
+    private const string CorrectSoundPath = "Assets/SourceFiles/SoundFX/SFX_PositiveSound01.ogg";
     private const string RootName = "Math_Parkour_10_Questions";
 
     [MenuItem("Tools/Grafikom/Build Math Parkour _F8")]
@@ -321,6 +322,7 @@ public static class BuildMathParkour
             for (int i = 0; i < answers.Length; i++)
                 serialized.FindProperty("answerPlatforms").GetArrayElementAtIndex(i).objectReferenceValue = answers[i];
             serialized.FindProperty("correctBridge").objectReferenceValue = bridge;
+            serialized.FindProperty("correctSound").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>(CorrectSoundPath);
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 
@@ -576,6 +578,8 @@ public static class BuildMathParkour
         SetObjectArray(serializedCourse.FindProperty("doorSlots"), doorSlots);
         SetObjectArray(serializedCourse.FindProperty("stageBarriers"), stageBarriers);
         serializedCourse.FindProperty("resetPoint").objectReferenceValue = resetPoint;
+        serializedCourse.FindProperty("correctSound").objectReferenceValue =
+            AssetDatabase.LoadAssetAtPath<AudioClip>(CorrectSoundPath);
         serializedCourse.ApplyModifiedPropertiesWithoutUndo();
     }
 
