@@ -1,3 +1,4 @@
+
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -22,6 +23,12 @@ public class VictoryPanelController : MonoBehaviour
     [Header("Timer")]
     [SerializeField] private SpeedrunTimer speedrunTimer;
 
+    [Header("Victory Audio")]
+    [SerializeField] private AudioSource gameplayBGM;
+    [SerializeField] private AudioSource victoryBGM;
+
+    private bool hasWon = false;
+
     private void Start()
     {
         if (victoryPanel != null)
@@ -30,8 +37,18 @@ public class VictoryPanelController : MonoBehaviour
 
     public void ShowVictory()
     {
-        if (victoryPanel == null)
+        if (victoryPanel == null || hasWon)
             return;
+
+        hasWon = true;
+
+        // Hentikan musik gameplay
+        if (gameplayBGM != null)
+            gameplayBGM.Stop();
+
+        // Mainkan musik Victory
+        if (victoryBGM != null)
+            victoryBGM.Play();
 
         victoryPanel.SetActive(true);
 
@@ -52,6 +69,7 @@ public class VictoryPanelController : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+
         Time.timeScale = 0f;
     }
 

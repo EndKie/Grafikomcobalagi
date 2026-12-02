@@ -31,13 +31,13 @@ public class SpeedrunTimer : MonoBehaviour
 
     private void Start()
     {
-#if UNITY_EDITOR
+    #if UNITY_EDITOR
         Debug.Assert(FormatTime(65.43f) == "01:05.43");
         Debug.Assert(FormatTime(59.999f) == "01:00.00");
-#endif
+    #endif
 
         if (scoreManager == null)
-            scoreManager = FindObjectOfType<ScoreManager>();
+            scoreManager = FindFirstObjectByType<ScoreManager>();
 
         if (scoreManager != null)
             scoreManager.StartRun();
