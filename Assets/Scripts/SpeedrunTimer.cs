@@ -5,7 +5,8 @@ using UnityEngine;
 public class SpeedrunTimer : MonoBehaviour
 {
     private const int MaxRecords = 3;
-    public const string FinishCheckpointName = "Final_Victory_Checkpoint";
+    [SerializeField] private Transform finalIsland;
+    private Transform finalIslandVisual;
 
     [Header("Leaderboard")]
     [SerializeField] private TMP_Text bestRecordText;
@@ -36,6 +37,9 @@ public class SpeedrunTimer : MonoBehaviour
         Debug.Assert(FormatTime(59.999f) == "01:00.00");
     #endif
 
+        if (finalIsland != null)
+            finalIslandVisual = finalIsland.Find("Low_Poly_Island_Visual");
+
         if (scoreManager == null)
             scoreManager = FindFirstObjectByType<ScoreManager>();
 
@@ -63,9 +67,19 @@ public class SpeedrunTimer : MonoBehaviour
 
         if (scoreManager != null)
             scoreManager.RegisterCheckpoint();
+    }
 
-        if (other.name == FinishCheckpointName)
-            Finish();
+    private void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        if (finished || stopped || finalIsland == null || hit.moveDirection.y >= 0f || hit.normal.y < 0.5f)
+            return;
+
+        if (hit.transform != finalIsland && (finalIslandVisual == null || !hit.transform.IsChildOf(finalIslandVisual)))
+            return;
+
+        if (scoreManager != null)
+            scoreManager.RegisterCheckpoint();
+        Finish();
     }
 
     private void Finish()

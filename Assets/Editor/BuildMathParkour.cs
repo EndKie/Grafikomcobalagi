@@ -399,14 +399,12 @@ public static class BuildMathParkour
         BuildIslandJumpRoute(root);
         CreateChainMathCourse(root);
 
-        Transform finalIsland = root.Find("Final_Center_Island");
-        if (finalIsland != null && finalIsland.Find(SpeedrunTimer.FinishCheckpointName) == null)
+        SpeedrunTimer timer = Object.FindFirstObjectByType<SpeedrunTimer>();
+        if (timer != null)
         {
-            Terrain terrain = finalIsland.GetComponent<Terrain>();
-            Vector3 size = terrain.terrainData.size;
-            Vector3 center = finalIsland.position + new Vector3(size.x * 0.5f,
-                terrain.terrainData.GetInterpolatedHeight(0.5f, 0.5f) + 1f, size.z * 0.5f);
-            AddCheckpoint(finalIsland, SpeedrunTimer.FinishCheckpointName, center, new Vector3(24f, 4f, 24f));
+            SerializedObject settings = new(timer);
+            settings.FindProperty("finalIsland").objectReferenceValue = root.Find("Final_Center_Island");
+            settings.ApplyModifiedPropertiesWithoutUndo();
         }
     }
 
