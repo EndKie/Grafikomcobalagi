@@ -853,11 +853,6 @@ public static class BuildMathParkour
                     instance.name = $"Island_Decor_{prefabs[j].name}_{i:00}";
                     instance.transform.SetPositionAndRotation(point, Quaternion.Euler(0f, i * 67f + j * 31f, 0f));
                     instance.transform.localScale *= 0.65f + (i % 3) * 0.15f;
-                    foreach (var collider in instance.GetComponentsInChildren<Collider>(true))
-                    {
-                        collider.enabled = false;
-                        PrefabUtility.RecordPrefabInstancePropertyModifications(collider);
-                    }
                     PrefabUtility.RecordPrefabInstancePropertyModifications(instance);
                     PrefabUtility.RecordPrefabInstancePropertyModifications(instance.transform);
                     added++;
