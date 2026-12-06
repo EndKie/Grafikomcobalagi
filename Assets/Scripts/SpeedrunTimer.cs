@@ -66,7 +66,7 @@ public class SpeedrunTimer : MonoBehaviour
             return;
 
         if (scoreManager != null)
-            scoreManager.RegisterCheckpoint();
+            scoreManager.RegisterCheckpoint(other.GetInstanceID());
     }
 
     private void OnControllerColliderHit(ControllerColliderHit hit)
@@ -78,7 +78,8 @@ public class SpeedrunTimer : MonoBehaviour
             return;
 
         if (scoreManager != null)
-            scoreManager.RegisterCheckpoint();
+            scoreManager.RegisterCheckpoint(finalIsland.GetInstanceID());
+
         Finish();
     }
 

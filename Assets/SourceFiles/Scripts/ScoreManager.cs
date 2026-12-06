@@ -1,6 +1,6 @@
-
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections.Generic;
 
 public class ScoreManager : MonoBehaviour
 {
@@ -32,6 +32,8 @@ public class ScoreManager : MonoBehaviour
     private float checkpointTimer;
     private bool runActive;
 
+    private HashSet<int> claimedCheckpoints = new HashSet<int>();
+
     private void Start()
     {
         UpdateScoreUI();
@@ -50,6 +52,9 @@ public class ScoreManager : MonoBehaviour
         checkpointTimer = 0f;
         IsNewHighScore = false;
         runActive = true;
+
+        // Reset status bonus untuk permainan baru
+        claimedCheckpoints.Clear();
 
         UpdateScoreUI();
     }
@@ -73,10 +78,18 @@ public class ScoreManager : MonoBehaviour
         AddPoints(-wrongAnswerPoints);
     }
 
-    public void RegisterCheckpoint()
+    public void RegisterCheckpoint(int checkpointID)
     {
         if (!runActive)
             return;
+
+        // Jika bonus checkpoint sudah pernah diambil,
+        // jangan berikan bonus lagi.
+        if (!claimedCheckpoints.Add(checkpointID))
+        {
+            Debug.Log("Bonus checkpoint sudah pernah diklaim!");
+            return;
+        }
 
         int bonus;
 
@@ -90,7 +103,11 @@ public class ScoreManager : MonoBehaviour
             bonus = lateBonus;
 
         AddPoints(bonus);
+
+        // Reset timer hanya ketika bonus berhasil diklaim
         checkpointTimer = 0f;
+
+        Debug.Log("Bonus checkpoint berhasil diklaim: " + bonus);
     }
 
     public void StopRun()
