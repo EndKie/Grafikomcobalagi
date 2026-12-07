@@ -10,6 +10,11 @@ public class PlayerShooter : MonoBehaviour
     public float maxAimRange = 100f;
     public LayerMask aimLayers = ~0;
 
+    //coba audio
+    [Header("Audio Senjata")]
+    public AudioSource weaponAudioSource;
+    public AudioClip shootSFX;
+
     void Update()
     {
         if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
@@ -44,5 +49,11 @@ public class PlayerShooter : MonoBehaviour
 
         // 3. Munculkan peluru fisik di FirePoint
         Instantiate(projectilePrefab, firePoint.position, Quaternion.LookRotation(shootDirection));
+
+        //coba audio
+        if (weaponAudioSource != null && shootSFX != null)
+        {
+            weaponAudioSource.PlayOneShot(shootSFX);
+        }
     }
 }

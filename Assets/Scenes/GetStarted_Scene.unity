@@ -65161,6 +65161,8 @@ MonoBehaviour:
   aimLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  weaponAudioSource: {fileID: 3566679635077179668}
+  shootSFX: {fileID: 8300000, guid: e433144f562fa8a4a834ed950625469d, type: 3}
 --- !u!114 &3566679635077179667
 MonoBehaviour:
   m_ObjectHideFlags: 0
